@@ -1,0 +1,58 @@
+menu "models: liquid_detect"
+    config FLASH_LIQUID_DETECT_224_224
+        bool "flash liquid_detect_224_224"
+        depends on !LIQUID_DETECT_MODEL_IN_SDCARD
+        default n
+    config FLASH_LIQUID_DETECT_320_320
+        bool "flash liquid_detect_320_320"
+        depends on !LIQUID_DETECT_MODEL_IN_SDCARD
+        default y
+
+
+    choice
+        prompt "default"
+        default LIQUID_DETECT_320_320
+        help
+            default liquid_detect model
+        config LIQUID_DETECT_224_224
+            bool "liquid_detect_224_224"
+            depends on LIQUID_DETECT_MODEL_IN_SDCARD || FLASH_LIQUID_DETECT_224_224
+        config LIQUID_DETECT_320_320
+            bool "liquid_detect_320_320"
+            depends on LIQUID_DETECT_MODEL_IN_SDCARD || FLASH_LIQUID_DETECT_320_320
+    endchoice
+
+
+    config DEFAULT_LIQUID_DETECT_MODEL
+        int
+        default 0 if LIQUID_DETECT_224_224
+        default 1 if LIQUID_DETECT_320_320
+
+    choice
+        prompt "model location"
+        default LIQUID_DETECT_MODEL_IN_FLASH_RODATA
+        help
+            liquid_detect model location
+        config LIQUID_DETECT_MODEL_IN_FLASH_RODATA
+            bool "flash_rodata"
+        config LIQUID_DETECT_MODEL_IN_FLASH_PARTITION
+            bool "flash_partition"
+        config LIQUID_DETECT_MODEL_IN_SDCARD
+            bool "sdcard"
+
+    endchoice
+
+    config LIQUID_DETECT_MODEL_LOCATION
+        int
+        default 0 if LIQUID_DETECT_MODEL_IN_FLASH_RODATA
+        default 1 if LIQUID_DETECT_MODEL_IN_FLASH_PARTITION
+        default 2 if LIQUID_DETECT_MODEL_IN_SDCARD
+
+    config LIQUID_DETECT_MODEL_SDCARD_DIR
+        string "liquid_detect model sdcard dir"
+        default "models/s3" if IDF_TARGET_ESP32S3
+        default "models/p4" if IDF_TARGET_ESP32P4
+        depends on LIQUID_DETECT_MODEL_IN_SDCARD
+        help
+            Directory of models relative to sdcard mount point.
+endmenu

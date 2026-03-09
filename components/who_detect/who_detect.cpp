@@ -78,7 +78,10 @@ void WhoDetect::task()
         auto fb = m_frame_cap_node->cam_fb_peek();
         struct timeval timestamp = fb->timestamp;
         dl::image::img_t img = static_cast<dl::image::img_t>(*fb);
+        int64_t model_start_us = esp_timer_get_time();
         auto &res = m_model->run(img);
+        int64_t model_end_us = esp_timer_get_time();
+        ESP_LOGI("WhoDetect", "model inference time: %lld ms", (model_end_us - model_start_us) / 1000);
         if (m_inv_rescale_x && m_inv_rescale_y && m_rescale_max_w && m_rescale_max_h) {
             rescale_detect_result(res);
         }
@@ -88,8 +91,9 @@ void WhoDetect::task()
             xSemaphoreGiveRecursive(m_result_cb_mutex);
         }
         if (m_interval) {
-            vTaskDelayUntil(&last_wake_time, m_interval);
+            vTaskDelayUntil(&last_wake_time, (m_interval - 1));
         }
+        vTaskDelay(pdMS_TO_TICKS(1));
     }
     xEventGroupSetBits(m_event_group, TASK_STOPPED);
     vTaskDelete(NULL);

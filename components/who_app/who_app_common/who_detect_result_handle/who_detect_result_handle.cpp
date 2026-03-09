@@ -38,6 +38,16 @@ void draw_detect_results_on_canvas(lv_obj_t *canvas,
     arc_dsc.start_angle = 0;
     arc_dsc.end_angle = 360;
 
+    lv_draw_rect_dsc_t cls_rect_dsc;
+    lv_draw_rect_dsc_init(&cls_rect_dsc);
+    cls_rect_dsc.border_width = 0;
+    cls_rect_dsc.radius = 0;
+    cls_rect_dsc.bg_opa = LV_OPA_COVER;
+
+    lv_draw_label_dsc_t label_dsc;
+    lv_draw_label_dsc_init(&label_dsc);
+    label_dsc.color = lv_color_white();
+
     lv_layer_t layer;
     lv_canvas_init_layer(canvas, &layer);
     lv_area_t coords_rect;
@@ -45,6 +55,23 @@ void draw_detect_results_on_canvas(lv_obj_t *canvas,
         coords_rect = {res.box[0], res.box[1], res.box[2], res.box[3]};
         rect_dsc.border_color = palette[res.category];
         lv_draw_rect(&layer, &rect_dsc, &coords_rect);
+
+        char cls_txt[16];
+        snprintf(cls_txt, sizeof(cls_txt), "Cls %d", res.category);
+        const int cls_box_size = 30;
+        lv_area_t cls_area = {
+            coords_rect.x2 - cls_box_size,   // x1
+            coords_rect.y1,                  // y1
+            coords_rect.x2,                  // x2
+            coords_rect.y1 + cls_box_size    // y2
+        };
+        cls_rect_dsc.bg_color = rect_dsc.border_color;
+        lv_draw_rect(&layer, &cls_rect_dsc, &cls_area);
+
+        label_dsc.text = cls_txt;
+        lv_draw_label(&layer, &label_dsc, &cls_area);
+
+
         if (!res.keypoint.empty()) {
             arc_dsc.color = palette[res.category];
             assert(res.keypoint.size() == 10);
