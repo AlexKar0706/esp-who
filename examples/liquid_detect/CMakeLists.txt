@@ -11,8 +11,6 @@ set(EXTRA_COMPONENT_DIRS ../../components/who_task
                          ../../components/who_detect
                          ../../components/who_app/who_detect_app)
 
-set(MODEL_DIR ./components/liquid_detect_model)
-
 add_compile_options(-fdiagnostics-color=always)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 if (NOT DEFINED BSP)

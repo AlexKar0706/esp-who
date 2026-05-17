@@ -63,6 +63,7 @@ bool WhoDetectAppLCD::run()
 void WhoDetectAppLCD::detect_result_cb(const detect::WhoDetect::result_t &result)
 {
     m_result_lcd_disp->save_detect_result(result);
+    if (m_custom_result_cb) m_custom_result_cb(result);
 }
 
 void WhoDetectAppLCD::lcd_disp_cb(who::cam::cam_fb_t *fb)

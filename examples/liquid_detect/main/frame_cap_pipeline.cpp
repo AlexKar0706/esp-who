@@ -4,16 +4,6 @@
 using namespace who::cam;
 using namespace who::frame_cap;
 
-#if defined(CONFIG_LIQUID_DETECT_224_224)
-#define MODEL_TIME 2
-#define MODEL_INPUT_W 224
-#define MODEL_INPUT_H 224
-#elif defined(CONFIG_LIQUID_DETECT_320_320)
-#define MODEL_TIME 3
-#define MODEL_INPUT_W 320
-#define MODEL_INPUT_H 320
-#endif
-
 // The size of the fb_count and ringbuf_len must be big enough. If you have no idea how to set them, try with 5 and
 // larger.
 #if CONFIG_IDF_TARGET_ESP32S3

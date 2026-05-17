@@ -218,6 +218,6 @@ direct_dependencies:
 - espressif/esp32_s3_eye
 - espressif/usb_host_uvc
 - idf
-manifest_hash: 94ece352290031ae8160cf43bee1d73c307724ba358762f91c8d3d79c011a7a3
+manifest_hash: bb496d1de3b92030969bcefca6e696d2fa7326b04284cf2258e1c613425617c5
 target: esp32s3
 version: 2.0.0

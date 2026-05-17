@@ -27,7 +27,7 @@ ESPDet::ESPDet(const char *model_name, float score_thr, float nms_thr)
              model_name);
     m_model = new dl::Model(sd_path, static_cast<fbs::model_location_type_t>(CONFIG_LIQUID_DETECT_MODEL_LOCATION));
 #endif
-    //m_model->minimize();
+    m_model->minimize();
 #if CONFIG_IDF_TARGET_ESP32P4
     m_image_preprocessor = new dl::image::ImagePreprocessor(m_model, {0, 0, 0}, {255, 255, 255});
 #else
@@ -44,6 +44,7 @@ ESPDet::ESPDet(const char *model_name, float score_thr, float nms_thr)
 LiquidDetect::LiquidDetect(model_type_t model_type, bool lazy_load) : m_model_type(model_type)
 {
     switch (model_type) {
+    case model_type_t::LIQUID_DETECT_160_160:
     case model_type_t::LIQUID_DETECT_224_224:
     case model_type_t::LIQUID_DETECT_320_320:
         m_score_thr[0] = liquid_detect::ESPDet::default_score_thr;
@@ -60,6 +61,15 @@ LiquidDetect::LiquidDetect(model_type_t model_type, bool lazy_load) : m_model_ty
 void LiquidDetect::load_model()
 {
     switch (m_model_type) {
+
+    case model_type_t::LIQUID_DETECT_160_160:
+#if CONFIG_FLASH_LIQUID_DETECT_160_160 || CONFIG_LIQUID_DETECT_MODEL_IN_SDCARD
+        m_model = new liquid_detect::ESPDet("liquid_160_160_yolo11n.espdl", m_score_thr[0], m_nms_thr[0]);
+#else
+        ESP_LOGE("liquid_detect", "liquid_detect_160_160 is not supported yet.");
+#endif
+        break;
+
     case model_type_t::LIQUID_DETECT_224_224:
 #if CONFIG_FLASH_LIQUID_DETECT_224_224 || CONFIG_LIQUID_DETECT_MODEL_IN_SDCARD
         m_model = new liquid_detect::ESPDet("liquid_224_224_yolo11n.espdl", m_score_thr[0], m_nms_thr[0]);
@@ -72,7 +82,7 @@ void LiquidDetect::load_model()
 #if CONFIG_FLASH_LIQUID_DETECT_320_320 || CONFIG_LIQUID_DETECT_MODEL_IN_SDCARD
         m_model = new liquid_detect::ESPDet("liquid_320_320_yolo11n.espdl", m_score_thr[0], m_nms_thr[0]);
 #else
-        ESP_LOGE("liquid_detect", "liquid_320_320 is not selected in menuconfig.", m_score_thr[0], m_nms_thr[0]);
+        ESP_LOGE("liquid_detect", "liquid_320_320 is not selected in menuconfig.");
 #endif
         break;
     }

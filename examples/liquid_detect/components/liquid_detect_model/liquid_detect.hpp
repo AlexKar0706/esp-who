@@ -14,6 +14,7 @@ public:
 class LiquidDetect : public dl::detect::DetectWrapper {
 public:
     typedef enum {
+        LIQUID_DETECT_160_160,
         LIQUID_DETECT_224_224,
         LIQUID_DETECT_320_320,
     } model_type_t;

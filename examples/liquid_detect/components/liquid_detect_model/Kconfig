@@ -1,4 +1,8 @@
 menu "models: liquid_detect"
+    config FLASH_LIQUID_DETECT_160_160
+        bool "flash liquid_detect_160_160"
+        depends on !LIQUID_DETECT_MODEL_IN_SDCARD
+        default n
     config FLASH_LIQUID_DETECT_224_224
         bool "flash liquid_detect_224_224"
         depends on !LIQUID_DETECT_MODEL_IN_SDCARD
@@ -14,6 +18,9 @@ menu "models: liquid_detect"
         default LIQUID_DETECT_320_320
         help
             default liquid_detect model
+        config LIQUID_DETECT_160_160
+            bool "liquid_detect_160_160"
+            depends on LIQUID_DETECT_MODEL_IN_SDCARD || FLASH_LIQUID_DETECT_160_160
         config LIQUID_DETECT_224_224
             bool "liquid_detect_224_224"
             depends on LIQUID_DETECT_MODEL_IN_SDCARD || FLASH_LIQUID_DETECT_224_224
@@ -25,8 +32,9 @@ menu "models: liquid_detect"
 
     config DEFAULT_LIQUID_DETECT_MODEL
         int
-        default 0 if LIQUID_DETECT_224_224
-        default 1 if LIQUID_DETECT_320_320
+        default 0 if LIQUID_DETECT_160_160
+        default 1 if LIQUID_DETECT_224_224
+        default 2 if LIQUID_DETECT_320_320
 
     choice
         prompt "model location"

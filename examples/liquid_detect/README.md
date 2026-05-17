@@ -1,17 +1,12 @@
-# Object Detection Example
+# Liquid Detection Example
 
-## Supported detect models
+## ESP-NOW Driver
 
-| model                                                                                        | support or not     |
-|----------------------------------------------------------------------------------------------|--------------------|
-| [human_face_detect](https://components.espressif.com/components/espressif/human_face_detect) | :heavy_check_mark: |
-| [pedestrian_detect](https://components.espressif.com/components/espressif/pedestrian_detect) | :heavy_check_mark: |
-| [cat_detect](https://components.espressif.com/components/espressif/cat_detect)               | :heavy_check_mark: |
-| [dog_detect](https://components.espressif.com/components/espressif/dog_detect)               | :heavy_check_mark: |
+ESPNOW driver implement both reciever and sender parts in components/espnow_driver. Current part of the project expects to have sender part of the protocol, but it can be changed using sdkconfig.
 
 ## How to use
 
-Follow the [Quick Start](../../README.md#quick-start). The only difference is that besides the target SOC and the default sdkconfig configuration file, the detect model needs to be specified too.
+Follow the [Quick Start](../../README.md#quick-start).
 
 ```
 idf.py -DSDKCONFIG_DEFAULTS=sdkconfig.bsp.esp32_s3_eye set-target esp32s3

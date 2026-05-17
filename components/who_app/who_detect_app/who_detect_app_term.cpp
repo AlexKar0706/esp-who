@@ -4,7 +4,8 @@
 
 namespace who {
 namespace app {
-WhoDetectAppTerm::WhoDetectAppTerm(frame_cap::WhoFrameCap *frame_cap) : WhoDetectAppBase(frame_cap)
+WhoDetectAppTerm::WhoDetectAppTerm(frame_cap::WhoFrameCap *frame_cap) : 
+    WhoDetectAppBase(frame_cap)
 {
     m_detect->set_detect_result_cb(std::bind(&WhoDetectAppTerm::detect_result_cb, this, std::placeholders::_1));
 }
@@ -22,6 +23,7 @@ bool WhoDetectAppTerm::run()
 void WhoDetectAppTerm::detect_result_cb(const detect::WhoDetect::result_t &result)
 {
     detect::print_detect_results(result.det_res);
+    if (m_custom_result_cb) m_custom_result_cb(result);
 }
 } // namespace app
 } // namespace who
